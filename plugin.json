@@ -1,10 +1,10 @@
 {
   "id": "ai_summary",
   "name": "AI 总结",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "api_version": 1,
-  "app_requires": ">=0.1,<0.3",
-  "description": "将转写与 PPT 文本整理为结构化课程总结，并提供可选视觉 OCR 能力。",
+  "app_requires": ">=0.3.0.dev0",
+  "description": "根据课次提取的文字生成 AI 课程总结。",
   "requires": [
     "processing"
   ],
@@ -13,5 +13,68 @@
   "entry": "plugin.py",
   "route_prefix": null,
   "rpc_api_version": null,
-  "rpc_permissions": []
+  "rpc_permissions": [],
+  "order": 50,
+  "ui_modes": [
+    "desktop",
+    "web"
+  ],
+  "ui": {
+    "api_version": 1,
+    "micro_slots": [
+      {
+        "icon": "sparkles",
+        "id": "summarize-lesson",
+        "label": "生成 AI 总结",
+        "rpc_method": "ai_summary.summarize_lesson",
+        "slot": "processing.output.actions"
+      }
+    ],
+    "nav_items": [
+      {
+        "icon": "sparkles",
+        "id": "ai-summary",
+        "label": "AI 课程总结",
+        "route": "/ai-summary"
+      }
+    ],
+    "page": {
+      "entry": "ui/index.html",
+      "keep_alive": false,
+      "media_capabilities": []
+    },
+    "settings_sections": [
+      {
+        "fields": [
+          {
+            "description": "",
+            "label": "服务地址",
+            "name": "ai_base_url",
+            "type": "text"
+          },
+          {
+            "description": "",
+            "label": "总结模型",
+            "name": "ai_model",
+            "type": "text"
+          },
+          {
+            "description": "留空保留已保存的密钥",
+            "label": "API Key",
+            "name": "ai_api_key",
+            "secret": true,
+            "type": "password"
+          },
+          {
+            "description": "",
+            "label": "文字提取完成后自动生成 AI 总结",
+            "name": "auto_summarize_after_extract",
+            "type": "boolean"
+          }
+        ],
+        "id": "ai",
+        "label": "AI 服务"
+      }
+    ]
+  }
 }
