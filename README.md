@@ -11,7 +11,7 @@ FuckClassroom 的独立 AI 总结插件，插件 ID 为 `ai_summary`。
 
 ## 依赖
 
-- FuckClassroom: `>=0.1,<0.3`
+- FuckClassroom: `>=0.3.0.dev0`
 - Plugin API: `1`
 - Required plugin: `processing`
 - 无额外 Python 第三方依赖
